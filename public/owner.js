@@ -98,7 +98,7 @@ const value = (i, k) => edits.get(i.id)?.[k] ?? i[k];
 function stockRow(i) {
   const mode = value(i, 'mode'), off = mode === 'stock' ? '' : 'off';
   return `<tr class="${edits.has(i.id) ? 'dirty' : ''}" data-row="${i.id}">
-    <td><button class="thumb" data-do="photo" data-id="${i.id}" aria-label="Change photo of ${esc(i.name)}" title="Change photo">${i.photo ? `<img class="thumb" src="/photos/${esc(i.photo)}" alt="">` : icon(i.icon)}</button></td>
+    <td><button class="thumb" data-do="photo" data-id="${i.id}" aria-label="Change photo of ${esc(i.name)}" title="Change photo">${i.photo || i.sample ? `<img class="thumb" src="${i.photo ? `/photos/${esc(i.photo)}` : `/samples/${i.id}s.jpg`}" alt="" loading="lazy">` : icon(i.icon)}</button></td>
     <td><b>${esc(i.name)}</b><small>${W['c_' + i.cat]}${D.settings.offCats.includes(i.cat) ? ' <b>(group is off)</b>' : ''} <button class="link" style="padding:0" data-do="rename" data-id="${i.id}">Edit</button></small></td>
     <td><span class="seg">${[['stock', 'We have it'], ['request', 'On request'], ['hidden', 'Hidden']].map(([m, l]) => `<button data-do="mode" data-id="${i.id}" data-m="${m}" aria-pressed="${m === mode}">${l}</button>`).join('')}</span></td>
     <td><input class="num ${off}" type="number" min="0" data-edit="stock" data-id="${i.id}" value="${value(i, 'stock')}" aria-label="How many: ${esc(i.name)}"></td>
@@ -151,7 +151,8 @@ const screens = {
     <p class="lead" style="margin:0">Only you can change these. A switch works the moment you press it. Bookings already made are not affected.</p>
     <div class="control">
     <section><h2>Online bookings</h2><div class="switches">${sw('accepting', '', s.accepting, 'Accept online requests', s.accepting ? 'Customers can send requests' : 'Paused: customers are asked to call you')}
-      ${sw('published', '', s.published, 'Prices are final', s.published ? 'No preview notice' : 'Customers see "sample prices"')}</div>
+      ${sw('published', '', s.published, 'Prices are final', s.published ? 'No preview notice' : 'Customers see "sample prices"')}
+      ${sw('samplePhotos', '', s.samplePhotos, 'Show sample photos', s.samplePhotos ? 'Items without your own photo show a marked sample' : 'Items without your own photo show a drawing')}</div>
       <form class="inline" data-form="notice"><label>Message at the top of the app<input name="en" maxlength="200" value="${esc(s.notice.en)}" placeholder="Leave empty for none"></label><label>Same message in Telugu<input name="te" maxlength="200" value="${esc(s.notice.te)}"></label><button class="btn ghost">Save message</button></form></section>
     <section><h2>Services you provide</h2><p class="muted">Switch off a group you do not provide. Its items disappear from the menu, search and packages, and cannot be booked. For single items, use Stock.</p>
       <div class="switches">${D.categories.map((c) => { const on = !s.offCats.includes(c), n = count(c); return sw('offCats', c, on, W['c_' + c], on ? (n ? `${n} items shown` : 'No items shown: all are hidden') : 'Hidden from customers', catIcon(c)); }).join('')}</div></section>

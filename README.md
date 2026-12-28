@@ -19,6 +19,7 @@ Double-click `Start app.bat`, or run `npm start`. Needs Node.js 24 or newer; the
 | `lib/store.js` | Database and all booking, price, stock and refund rules |
 | `server.js` | Web server, sign-in and photo uploads |
 | `public/` | Customer app, owner dashboard, English and Telugu words (`words.js`) |
+| `public/samples/` | Sample item photos. `credits.json` lists each photographer and licence; keep it with the photos |
 | `test/` | Tests: `npm test` |
 | `data/` | Live bookings, photos and owner password. **Back this folder up.** Never share it. |
 
@@ -48,3 +49,7 @@ Start the app once with the environment variable `OWNER_RESET=1`. A new setup co
 ## Going online
 
 See [GO-LIVE.md](GO-LIVE.md).
+
+## Photo credits
+
+The sample photos come from Wikimedia Commons and Flickr under Creative Commons or public domain terms. Each photographer, licence and source link is in [credits.json](public/samples/credits.json) and is shown in the app when a photo is opened. Photos were resized; no other changes were made.

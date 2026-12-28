@@ -32,6 +32,8 @@ Open the app address with `/owner` at the end and sign in. Never share the passw
 | Block days you are away | **Control > Closed days** |
 | Stop all online requests | **Control > Accept online requests** |
 | Edit packages | **Control > Packages** |
+| Replace a sample photo with your own | **Stock**: press the small picture beside the item and choose your photo |
+| Hide all sample photos | **Control > Show sample photos** |
 | Add photos of your events | **Control > Event photos** |
 | Change phone, UPI ID, payment or refund terms | **Settings** |
 

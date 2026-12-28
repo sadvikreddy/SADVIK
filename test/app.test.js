@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openStore, todayIST, addDays } from '../lib/store.js';
@@ -175,4 +175,23 @@ test('web: owner pages are locked, setup works once, bookings can be tracked', a
   assert.equal((await fetch(base + '/..%2fserver.js')).status, 404);
   assert.equal((await fetch(base + '/photos/..%2f..%2fbookings.db')).status, 404);
   assert.ok(!JSON.stringify(await (await fetch(base + '/api/catalog')).json()).includes('setupCode'));
+});
+
+test('sample photos: credited, marked, replaced by the owner photo, and switchable', () => {
+  const { s } = fresh();
+  const credits = JSON.parse(readFileSync(new URL('../public/samples/credits.json', import.meta.url), 'utf8'));
+  const ids = Object.keys(credits).map(Number);
+  assert.ok(ids.length >= 40);
+  for (const id of ids) {
+    const c = credits[id];
+    assert.equal(s.items(true).find((i) => i.id === id).name, c.item, `photo ${id} belongs to its item`);
+    assert.ok(c.by && /^(CC0|CC BY|Public domain)/i.test(c.license) && c.page.startsWith('https://'), c.item);
+    for (const f of [`${id}.jpg`, `${id}s.jpg`]) assert.ok(existsSync(new URL('../public/samples/' + f, import.meta.url)), f);
+  }
+  const get = (id) => s.catalog().items.find((i) => i.id === id);
+  assert.equal(get(ids[0]).sample, true);
+  s.db.prepare('UPDATE items SET photo = ? WHERE id = ?').run('own.jpg', ids[0]);
+  assert.equal(get(ids[0]).sample, false);
+  s.saveControl('samplePhotos', false);
+  assert.ok(s.catalog().items.every((i) => !i.sample));
 });

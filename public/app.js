@@ -217,7 +217,7 @@ function itemCard(i) {
   const over = isOver({ ...i, qty: n });
   const none = priced(i) && free && !left && !n;
   return `<article class="item ${n ? 'on' : ''} ${over ? 'over' : ''}">
-    ${i.photo ? `<img class="pic" src="/photos/${esc(i.photo)}" alt="" loading="lazy">` : `<div class="pic">${icon(i.icon)}</div>`}
+    ${i.photo || i.sample ? `<button class="pic" data-do="view" data-id="${i.id}" data-k="v${i.id}" aria-label="${t('viewPhoto', { i: nameOf(i) })}"><img src="${i.photo ? `/photos/${esc(i.photo)}` : `/samples/${i.id}s.jpg`}" alt="" loading="lazy">${i.sample ? `<small>${t('sample')}</small>` : ''}</button>` : `<div class="pic">${icon(i.icon)}</div>`}
     <div class="what"><h3>${nameOf(i)}</h3><p>${priced(i) ? `<b>${rupees(i.rate)}</b> ${t(i.per === 'day' ? 'perDay' : 'perEvent')}` : `<span class="ask">${t('onRequest')}</span>`}</p>
     ${priced(i) && free ? `<p class="left">${left ? t('free', { n: left }) : t('none')}</p>` : ''}</div>
     ${n ? steps(i.id, n) : `<button class="btn small" data-do="step" data-id="${i.id}" data-n="1" data-k="m${i.id}" aria-label="${t('add')}: ${nameOf(i)}" ${none ? 'disabled' : ''}>${t('add')}</button>`}</article>`;
@@ -310,6 +310,20 @@ const actions = {
     }
     swapPlan(qty, t(cut ? 'clipped' : 'applied', { p: (te() && pack.name_te) || pack.name }));
     if (route === 'plan') { $('.pack-box').open = false; } else location.hash = '#/plan';
+  },
+  async view(d) {
+    const i = C.items.find((x) => x.id === Number(d.id)), dlg = $('#dialog');
+    if (!i) return;
+    dlg.innerHTML = `<img class="full" src="${i.photo ? `/photos/${esc(i.photo)}` : `/samples/${i.id}.jpg`}" alt="${nameOf(i)}"><h2>${nameOf(i)}</h2>${i.sample ? `<p>${t('sampleNote')}<br><small class="muted" id="credit"></small></p>` : ''}
+      <form method="dialog"><button class="btn">${t('close')}</button></form>`;
+    dlg.onclose = null;
+    dlg.showModal();
+    if (!i.sample) return;
+    try {
+      const c = (await (await fetch('/samples/credits.json')).json())[i.id], el = $('#credit');
+      const link = (url, words) => (/^https:\/\//.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(words)}</a>` : esc(words));
+      if (el) el.innerHTML = `${link(c.page, t('photoBy', { b: c.by }))}, ${link(c.licenseUrl, c.license)}`;
+    } catch { /* the photo still shows without its credit line */ }
   },
   async cancel() {
     const b = booking, dlg = $('#dialog');

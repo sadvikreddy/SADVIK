@@ -11,7 +11,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(ROOT, 'public');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8',
 };
 const HEADERS = {
   'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
@@ -244,7 +244,7 @@ export function createApp(dataDir, { trustProxy = false, ipHeader = '', resetOwn
     if (!file.startsWith(base + sep) || !type) throw new UserError('not_found', 404);
     let data;
     try { data = await readFile(file); } catch { throw new UserError('not_found', 404); }
-    res.writeHead(200, { ...HEADERS, 'Content-Type': type });
+    res.writeHead(200, { ...HEADERS, 'Content-Type': type, ...(path.startsWith('/samples/') && type === 'image/jpeg' ? { 'Cache-Control': 'public, max-age=86400' } : {}) });
     res.end(data);
   }
 
