@@ -38,23 +38,30 @@ Run the commands in a terminal opened in this folder.
 
    Choose **GitHub** on that page and use the account that holds this project, or use email. Accept the terms if you agree, approve the request, and return to the terminal. Check with `railway whoami`: it should show your account. If no browser opens, use `railway login --browserless` and follow the link it prints.
 
-3. Create the project and send the app:
+3. Create the project and its service:
 
-       railway up --new --name lakshmi-weddings
+       railway init --name lakshmi-weddings
+       railway add --service lakshmi-weddings
+       railway service link lakshmi-weddings
 
-   **The first deploy stops with "no permanent storage". That is expected.** The app refuses to run where bookings could be lost.
+4. Run it from Singapore, the closest place to Hyderabad. Do this before adding storage, and keep only one place: an app with storage cannot run in two.
 
-4. Add permanent storage:
+       railway scale southeast-asia=1 ams=0
+
+   `ams` (Amsterdam) was the starting place for this account. If yours is different, set that one to 0 instead.
+
+5. Add permanent storage (in PowerShell; Git Bash changes `/data` into a Windows path):
 
        railway volume add --mount-path /data
 
-5. Send it again:
+   Without it the app refuses to start, because bookings could be lost.
+
+6. Send the app, then get its web address:
 
        railway up
-
-6. Get the web address:
-
        railway domain
+
+   In Railway, under the service's Settings, set the health check path to `/healthz` and the restart policy to Always. (Railway no longer reads `railway.json`, so these are set there.)
 
 7. Find the owner setup code in the log:
 
