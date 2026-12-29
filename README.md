@@ -1,8 +1,50 @@
-# Lakshmi Weddings & Events: booking app
+# Lakshmi Weddings & Events
 
-Customers plan an event and send a booking request. The owner sets the final price, records payments and manages stock.
+A complete booking app for a wedding and tent-house business in Hyderabad. Customers plan an event and send a booking request from their phone. The owner sets the final price, records payments and controls the stock.
 
-**Using the app:** [GUIDE.md](GUIDE.md). **Putting it online:** [GO-LIVE.md](GO-LIVE.md).
+![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933?logo=nodedotjs&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?logo=javascript&logoColor=black)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
+![No dependencies](https://img.shields.io/badge/npm_packages-0-0B5048)
+
+![Customer home page](docs/screenshots/home.png)
+
+## On the phone
+
+| Customer: home | Customer: choose items | Owner: bookings |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/phone-home.png" width="250" alt="Customer home page on a phone"> | <img src="docs/screenshots/phone-items.png" width="250" alt="Item cards with photos and prices"> | <img src="docs/screenshots/phone-owner.png" width="250" alt="Owner bookings page on a phone"> |
+
+## What it does
+
+**For customers**
+- Plan by occasion, date and number of guests, from 193 items and services
+- See what is free on the chosen dates
+- Send a request, then follow or cancel the booking with its number and mobile number
+- Use it in English or Telugu, and install it on the phone like an app
+
+**For the owner**
+- Set the final price, record payments and refunds
+- Mark every item as in stock, on request or hidden, with count, price and photo
+- Pause bookings, switch off services and block closed days
+- See a calendar, download bookings for Excel and download backups
+
+**Behind the screens**
+- The same stock cannot be booked twice for the same dates
+- Every owner action is checked on the server, not only hidden on the screen
+- Automatic daily backups, and automated tests for the booking rules
+
+<details>
+<summary><b>More screenshots: owner dashboard</b></summary>
+
+![Owner bookings](docs/screenshots/owner-bookings.png)
+![Owner stock and prices](docs/screenshots/owner-stock.png)
+
+</details>
+
+Names and prices in the screenshots are samples.
+
+**Guides:** [Using the app](GUIDE.md) · [Putting it online](GO-LIVE.md)
 
 ## Start it
 
@@ -20,6 +62,7 @@ Double-click `Start app.bat`, or run `npm start`. Needs Node.js 24 or newer; the
 | `server.js` | Web server, sign-in and photo uploads |
 | `public/` | Customer app, owner dashboard, English and Telugu words (`words.js`) |
 | `public/samples/` | Sample item photos. `credits.json` lists each photographer and licence; keep it with the photos |
+| `docs/screenshots/` | Pictures used on this page |
 | `test/` | Tests: `npm test` |
 | `data/` | Live bookings, photos and owner password. **Back this folder up.** Never share it. |
 
